@@ -5,15 +5,6 @@ workers_dev = true
 # Change to your own domain
 routes = [{ pattern = "assistant.wildcoastgaming.co.uk", custom_domain = true }]
 
-{
-  "observability": {
-    "logs": {
-      "enabled": false,
-      "invocation_logs": true
-    }
-  }
-}
-
 [[kv_namespaces]]
 binding = "STORE"
 id = "68b3eca561d4478b9aeb071979d95bf2"
