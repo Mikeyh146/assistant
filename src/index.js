@@ -16,10 +16,12 @@ const out = (say, tasks = [], events = [], status = 200) =>
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") return new Response("Not found", { status: 404 });
-    if (!env.APP_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.APP_TOKEN}`)
-      return out("Wrong password.", [], [], 401);
     try {
-      const { mode, ...input } = await request.json();
+      const { mode, token, ...input } = await request.json();
+      // Password can come in the header or in the body as "token"
+      const sent = String(token || request.headers.get("Authorization")?.replace(/^Bearer/i, "") || "").trim();
+      if (!env.APP_TOKEN || sent !== env.APP_TOKEN.trim())
+        return out("Wrong password.", [], [], 401);
       if (!Object.hasOwn(MODES, mode)) return out("Unknown mode.", [], [], 400);
 
       const rules = (await env.STORE.get("rules", "json")) || [];
