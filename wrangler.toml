@@ -7,4 +7,4 @@ routes = [{ pattern = "assistant.yourdomain.com", custom_domain = true }]
 
 [[kv_namespaces]]
 binding = "STORE"
-id = "PASTE_YOUR_KV_NAMESPACE_ID"
+id = "68b3eca561d4478b9aeb071979d95bf2"
