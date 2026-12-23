@@ -1,7 +1,7 @@
 name = "assistant"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
-
+workers_dev = true
 # Change to your own domain
 routes = [{ pattern = "assistant.wildcoastgaming.co.uk", custom_domain = true }]
 
